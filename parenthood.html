@@ -101,14 +101,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/base.css?v=20260930b">
-  <link rel="stylesheet" href="assets/css/components.css?v=20260930f">
-  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/base.css?v=20261116">
+  <link rel="stylesheet" href="assets/css/components.css?v=20261116">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=20261116">
 </head>
 <body>
   <header class="nav" id="top">
     <a href="index.html" class="nav-brand">
-      <img src="assets/img/logo_artima_edu.png" alt="Artima Edu logo" class="nav-logo">
+      <img src="assets/img/logo_artima_edu.png" alt="Artima Edu logo" width="40" height="40" class="nav-logo">
     </a>
     <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
       <span class="hamburger"></span>
@@ -118,21 +118,20 @@
       <div class="nav-dropdown">
         <a href="program.html" class="nav-dropdown-toggle">
           <span data-i18n="nav.programs">Program</span>
-          <span class="nav-badge-new">NEW</span>
-          <span class="nav-chevron" aria-hidden="true">▾</span>
+          <span class="nav-chevron" aria-hidden="true">&#x25be;</span>
         </a>
         <div class="nav-dropdown-menu">
           <a href="program.html#coding" class="nav-dropdown-item">Coding</a>
           <a href="program.html#english-broom-room" class="nav-dropdown-item">English Broom Room</a>
-          <a href="parenthood.html" class="nav-dropdown-item" style="color: var(--color-cyan); font-weight: bold;">Artima Parenthood <span class="nav-badge-new">NEW</span></a>
+          <a href="parenthood.html" class="nav-dropdown-item nav-link-accent-cyan" aria-current="page">Artima Parenthood</a>
         </div>
       </div>
       <a href="profile.html" data-i18n="nav.profile">Profil</a>
       <a href="merchandise.html" data-i18n="nav.merchandise">Merchandise</a>
       <a href="mini-games.html" data-i18n="nav.miniGames">Mini Games</a>
-      <a href="artimaedu-games-app.html" style="color: var(--primary-color); font-weight: bold;">ArtimaEdu Games <span class="nav-badge-new">NEW</span></a>
-      <a href="notes.html" style="color: #fbbf24; font-weight: bold;">Artima Notes <span class="nav-badge-new">NEW</span></a>
-      <a href="tools.html" style="color: #38bdf8; font-weight: bold;">Artima Tools <span class="nav-badge-new">NEW</span></a>
+      <a href="artimaedu-games-app.html" class="nav-link-accent-cyan">ArtimaEdu Games</a>
+      <a href="notes.html" class="nav-link-accent-gold">Artima Notes</a>
+      <a href="tools.html" class="nav-link-accent-sky">Artima Tools</a>
       <a href="more-services.html" data-i18n="nav.moreServices">More Services</a>
     </nav>
     <div class="nav-actions">
@@ -157,19 +156,19 @@
         </div>
         <ul class="parenthood-trust-grid">
           <li class="parenthood-trust-item">
-            <span>💻</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
             <span data-i18n="parenthood.trust1">Kelas Privat 1-on-1</span>
           </li>
           <li class="parenthood-trust-item">
-            <span>📦</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
             <span data-i18n="parenthood.trust2">Kit Fisik Dikirim ke Rumah</span>
           </li>
           <li class="parenthood-trust-item">
-            <span>💬</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             <span data-i18n="parenthood.trust3">Artima Parent Circle</span>
           </li>
           <li class="parenthood-trust-item">
-            <span>🧠</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-magenta)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/><path d="M9 9h.01M15 9h.01M8 14s1.5 2 4 2 4-2 4-2"/></svg>
             <span>Mitra Pakar Psikologi &amp; Gizi</span>
           </li>
         </ul>
@@ -187,7 +186,7 @@
 
       <div class="why-parenthood-grid" data-reveal>
         <article class="why-card">
-          <span class="why-card-icon">🚀</span>
+          <span class="why-card-icon" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span>
           <h3 data-i18n="parenthood.whyCard1Title">Stimulasi Logika &amp; Bahasa Seimbang</h3>
           <p data-i18n="parenthood.whyCard1Desc">
             Anak-anak tidak cukup hanya diarahkan menjadi konsumen teknologi yang pasif atau sekadar belajar coding sendirian. Anak membutuhkan arahan screen time yang seimbang, stimulasi logika yang tepat, serta nutrisi otak dan dukungan emosional yang prima.
@@ -195,7 +194,7 @@
         </article>
 
         <article class="why-card">
-          <span class="why-card-icon">🤝</span>
+          <span class="why-card-icon" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
           <h3 data-i18n="parenthood.whyCard2Title">Ruang Aman untuk Orang Tua</h3>
           <p data-i18n="parenthood.whyCard2Desc">
             Orang tua membutuhkan ruang aman, wawasan praktis, serta bimbingan dari para pakar (ilmuwan psikologi, ahli gizi, programmer senior, dan mentor bahasa) agar tidak merasa sendirian dalam mendidik anak di era modern.
@@ -203,7 +202,7 @@
         </article>
 
         <article class="why-card">
-          <span class="why-card-icon">🎯</span>
+          <span class="why-card-icon" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-magenta)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
           <h3 data-i18n="parenthood.whyCard3Title">Pendampingan Sesuai Kebutuhan</h3>
           <p data-i18n="parenthood.whyCard3Desc">
             Setiap keluarga memiliki titik awal, tantangan, dan kebutuhan pendampingan yang berbeda. Kami merancang 3 paket bertahap: mulai dari fondasi coding privat dasar, intervensi psikologi pola asuh, hingga pendampingan 360 derajat terlengkap.
@@ -496,7 +495,7 @@
         <!-- Expert 1: Baba Huzair -->
         <article class="card-expert">
           <div class="expert-avatar-wrap">
-            <img src="assets/img/mascots/babah_laptop.png" alt="Baba Huzair - Senior Software Engineer" class="mascot">
+            <img src="assets/img/mascots/babah_laptop.png" alt="Baba Huzair - Senior Software Engineer" width="80" height="66" loading="lazy" decoding="async" class="mascot">
           </div>
           <h3>Baba Huzair</h3>
           <span class="expert-role-badge">Senior Software Engineer &amp; Backend Dev</span>
@@ -510,7 +509,7 @@
         <!-- Expert 2: Uma Shierly -->
         <article class="card-expert">
           <div class="expert-avatar-wrap">
-            <img src="assets/img/mascots/umma_buku.png" alt="Uma Shierly - English Educator" class="mascot">
+            <img src="assets/img/mascots/umma_buku.png" alt="Uma Shierly - English Educator" width="80" height="80" loading="lazy" decoding="async" class="mascot">
           </div>
           <h3>Uma Shierly</h3>
           <span class="expert-role-badge">English Educator &amp; Author</span>
@@ -524,7 +523,7 @@
         <!-- Expert 3: Andi Nur Zamzam Arman, S.Psi., M.Psi. -->
         <article class="card-expert">
           <div class="expert-avatar-wrap">
-            <img src="assets/img/mascots/pakar_psikologi.png" alt="Andi Nur Zamzam Arman, S.Psi., M.Psi. - Praktisi Psikologi Anak Usia Dini" class="mascot">
+            <img src="assets/img/mascots/pakar_psikologi.png" alt="Andi Nur Zamzam Arman, S.Psi., M.Psi. - Praktisi Psikologi Anak Usia Dini" width="80" height="80" loading="lazy" decoding="async" class="mascot">
           </div>
           <h3>Andi Nur Zamzam Arman, S.Psi., M.Psi.</h3>
           <span class="expert-role-badge" style="color: var(--color-magenta);">Praktisi Psikologi Anak Usia Dini</span>
@@ -532,13 +531,13 @@
           <p class="expert-bio-desc">
             Keilmuannya mencakup pemahaman perkembangan kognitif, sosial-emosional, bahasa, dan perilaku anak sesuai tahapan usia. Melalui pendekatan psikologi terapan, berupaya mendukung optimalisasi perkembangan anak secara holistik.
           </p>
-          <span class="btn btn-ghost btn-sm" style="opacity: 0.8; cursor: default;">Konsultasi 1-on-1</span>
+          <a class="btn btn-ghost btn-sm" data-cta="parenthood.consult" href="#">Tanya Jadwal Sesi</a>
         </article>
 
         <!-- Expert 4: Mitra Pakar Nutrisionis -->
         <article class="card-expert">
           <div class="expert-avatar-wrap">
-            <span class="expert-avatar-icon">🥗</span>
+            <span class="expert-avatar-icon" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
           </div>
           <h3>Mitra Pakar Nutrisionis</h3>
           <span class="expert-role-badge" style="color: var(--color-gold);">Ahli Gizi &amp; Nutrisi Anak</span>
@@ -546,7 +545,7 @@
           <p class="expert-bio-desc">
             Praktisi nutrisi anak yang mendampingi pemenuhan gizi seimbang untuk mengoptimalkan daya ingat, konsentrasi belajar, serta ketahanan fisik anak di era aktif.
           </p>
-          <span class="btn btn-ghost btn-sm" style="opacity: 0.8; cursor: default;">Sesi Panggilan Suara</span>
+          <a class="btn btn-ghost btn-sm" data-cta="parenthood.consult" href="#">Tanya Jadwal Sesi</a>
         </article>
       </div>
     </section>
@@ -670,9 +669,9 @@
     <p data-i18n="footer.copyright">© 2026 Artima Edu.</p>
   </footer>
 
-  <script src="assets/js/whatsapp.js"></script>
-  <script src="assets/js/scroll.js?v=20260930b"></script>
-  <script src="assets/js/i18n.js"></script>
-  <script src="assets/js/pwa.js"></script>
+  <script src="assets/js/whatsapp.js" defer></script>
+  <script src="assets/js/scroll.js?v=20261116" defer></script>
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/pwa.js" defer></script>
 </body>
 </html>

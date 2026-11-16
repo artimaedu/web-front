@@ -4,7 +4,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://artimaedu.web.id/</loc>
-    <lastmod>2026-09-12</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://artimaedu.web.id/"/>
@@ -12,7 +12,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://artimaedu.web.id/"/>
     <image:image>
       <image:loc>https://artimaedu.web.id/assets/img/logo_artima_edu.png</image:loc>
-      <image:title>ArtimaEdu — Kursus Coding Anak &amp; ArtimaEdu Games</image:title>
+      <image:title>ArtimaEdu: Kursus Coding Anak &amp; ArtimaEdu Games</image:title>
     </image:image>
   </url>
   <url>
@@ -25,7 +25,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://artimaedu.web.id/artimaedu-games-app.html"/>
     <image:image>
       <image:loc>https://artimaedu.web.id/assets/img/app-screenshots/app-banner.png</image:loc>
-      <image:title>ArtimaEdu Games — Game Edukasi Coding &amp; Logika Anak</image:title>
+      <image:title>ArtimaEdu Games: Game Edukasi Coding &amp; Logika Anak</image:title>
       <image:caption>ArtimaEdu Games aplikasi game edukasi anak Android resmi di Google Play Store</image:caption>
     </image:image>
     <image:image>
@@ -35,18 +35,20 @@
   </url>
   <url>
     <loc>https://artimaedu.web.id/notes.html</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://artimaedu.web.id/notes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://artimaedu.web.id/notes.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://artimaedu.web.id/notes.html"/>
   </url>
   <url>
     <loc>https://artimaedu.web.id/tools.html</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="id" href="https://artimaedu.web.id/tools.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://artimaedu.web.id/tools.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://artimaedu.web.id/tools.html"/>
   </url>
   <url>

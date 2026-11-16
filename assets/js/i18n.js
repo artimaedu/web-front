@@ -1,9 +1,4 @@
-/* ============================================================
-   Artima Edu — i18n.js
-   Loads content.json, renders active language into [data-i18n]
-   elements, manages toggle + localStorage + <html lang>.
-   Falls back to Indonesian if an EN key is missing.
-   ============================================================ */
+/* Artima Edu i18n.js: loads content.json, renders active language, and manages language toggle */
 
 const DEFAULT_LANG = 'id';
 const STORAGE_KEY = 'artima-lang';
@@ -21,7 +16,7 @@ function getLang() {
 
 function setLang(lang) {
   localStorage.setItem(STORAGE_KEY, lang);
-  applyLang(lang);
+  applyLang(lang, true);
 }
 
 /* Resolve a dotted key path like "hero.title" against a lang object */
@@ -29,33 +24,39 @@ function resolveKey(obj, path) {
   return path.split('.').reduce((acc, part) => (acc ? acc[part] : undefined), obj);
 }
 
-function applyLang(lang) {
+function applyLang(lang, isUserSwitch = false) {
   if (!CONTENT) return;
   document.documentElement.lang = lang;
   const dict = CONTENT[lang] || CONTENT[DEFAULT_LANG];
   const fallback = CONTENT[DEFAULT_LANG];
 
-  document.querySelectorAll('[data-i18n], [data-i18n-html]').forEach((el) => {
-    const isHtml = el.hasAttribute('data-i18n-html');
-    const key = el.getAttribute(isHtml ? 'data-i18n-html' : 'data-i18n');
-    const value = resolveKey(dict, key) ?? resolveKey(fallback, key);
-    if (value !== undefined) {
-      if (isHtml) {
-        el.innerHTML = value;
-      } else {
-        el.textContent = value;
+  // Skip DOM text overwrite on initial load when active language is already the static HTML default
+  if (isUserSwitch || lang !== DEFAULT_LANG) {
+    document.querySelectorAll('[data-i18n], [data-i18n-html]').forEach((el) => {
+      const isHtml = el.hasAttribute('data-i18n-html');
+      const key = el.getAttribute(isHtml ? 'data-i18n-html' : 'data-i18n');
+      const value = resolveKey(dict, key) ?? resolveKey(fallback, key);
+      if (value !== undefined) {
+        if (isHtml) {
+          el.innerHTML = value;
+        } else {
+          el.textContent = value;
+        }
       }
-    }
-  });
-
-  // Re-render WhatsApp CTAs for the new language (if whatsapp.js is loaded)
-  if (typeof window.renderWhatsAppLinks === 'function') {
-    window.renderWhatsAppLinks(lang);
+    });
   }
 
-  // Re-render JSON-driven merchandise (if products.js is loaded)
-  if (typeof window.renderProducts === 'function') {
-    window.renderProducts(lang);
+  // Re-render WhatsApp CTAs and product lists only when user actively switches language
+  if (isUserSwitch) {
+    if (typeof window.renderWhatsAppLinks === 'function') {
+      window.renderWhatsAppLinks(lang);
+    }
+    if (typeof window.renderProducts === 'function') {
+      window.renderProducts(lang);
+    }
+    if (typeof window.renderMerchPreview === 'function') {
+      window.renderMerchPreview(lang);
+    }
   }
 
   // Update the toggle button label to the OTHER language
@@ -77,19 +78,14 @@ function initToggle() {
 }
 
 async function initI18n() {
-  // Wire the toggle BEFORE the async fetch, so a content-load failure
-  // can never leave the button dead. (Also makes the click responsive ASAP.)
   initToggle();
   try {
     await loadContent();
   } catch (err) {
-    // Most common cause: page opened via file:// instead of http(s)://,
-    // which blocks fetch() on content.json. Serve the folder, e.g.
-    //   python3 -m http.server 8000
     console.error('[Artima i18n] Could not load content.json:', err);
     return;
   }
-  applyLang(getLang());
+  applyLang(getLang(), false);
 }
 
 document.addEventListener('DOMContentLoaded', initI18n);

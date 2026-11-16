@@ -1,19 +1,20 @@
-/* ============================================================
-   Artima Edu — responsive.css
-   Mobile-first adjustments. Loaded after components.css.
-   ============================================================ */
+/* Artima Edu responsive reflow rules across phone, tablet, and desktop widths */
 
-/* Tablet and below */
-@media (max-width: 900px) {
+/* Tablet and small-laptop range (641px to 980px): 2-column reflow */
+@media (max-width: 980px) {
   :root { --space-xl: 4rem; --space-lg: 3rem; }
   .mascot { height: 240px; max-width: 240px; }
   .profile-mascot .mascot { height: 260px; width: 260px; max-width: 260px; }
+  .card-grid,
+  .why-parenthood-grid,
+  .mini-games-quick-links {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-/* Mobile (nav-specific styles live in components.css under .nav mobile block) */
+/* Mobile (<= 640px): single-column reflow and compact vertical scale */
 @media (max-width: 640px) {
   .hero { min-height: auto; padding-top: var(--space-lg); }
-  /* Hero mascots: two side-by-side, fill the row with a small gap */
   .hero-mascots { gap: 0.5rem; justify-content: center; }
   .hero-mascots .mascot {
     height: auto;
@@ -21,7 +22,6 @@
     max-width: 220px;
     min-width: 140px;
   }
-  /* Section + profile mascots: standalone, bigger */
   .section-mascot .mascot { height: 200px; max-width: 200px; }
   .profile-mascot .mascot { height: 240px; width: 240px; max-width: 240px; }
 
@@ -29,11 +29,14 @@
   h2 { font-size: 1.4rem; }
   .hero-sub { font-size: 1rem; }
 
-  .trust-strip { flex-direction: column; align-items: center; }
+  .trust-strip { flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
 
   .section { padding: var(--space-lg) var(--space-sm); }
-  .card-grid { grid-template-columns: 1fr; }
-  .card-grid-2 { grid-template-columns: 1fr; }
+  .card-grid,
+  .card-grid-2,
+  .why-parenthood-grid,
+  .mini-games-quick-links,
+  .blog-grid { grid-template-columns: 1fr; }
 
   .float-wa { width: 50px; height: 50px; bottom: 16px; right: 16px; }
   .back-to-top { bottom: 74px; right: 16px; }

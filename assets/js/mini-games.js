@@ -1,7 +1,4 @@
-/* ============================================================
-   Artima Edu — mini-games.js
-   4 Mini Games + Achievements + Leaderboard (localStorage)
-   ============================================================ */
+/* Artima Edu mini-games.js: 6 Mini Games, achievements, and localStorage leaderboard */
 
 const GAMES_STORAGE_KEY = 'artima-mini-games';
 
@@ -473,7 +470,7 @@ function nextMathRound() {
 
     if (mathState.timeLeft <= 0) {
       clearInterval(mathTimer);
-      // Time's up — mark wrong
+      // Time's up: mark wrong
       const allBtns = $$('#math-choices button');
       allBtns.forEach(b => {
         b.style.pointerEvents = 'none';
@@ -881,7 +878,7 @@ function nextArrowsRound() {
   // Add entrance animation
   setTimeout(() => $('#arrows-display').classList.add('show'), 10);
 
-  // Highlight the correct button hint (optional — just show arrows as buttons)
+  // Highlight the correct button hint (optional: show arrows as buttons)
   const btns = $$('#arrows-choices button');
   btns.forEach((btn, i) => {
     btn.className = 'arrow-btn';
@@ -1105,9 +1102,15 @@ document.addEventListener('DOMContentLoaded', () => {
   renderAchievements();
   renderLeaderboard('arrows');
 
-  // Game card clicks
+  // Game card clicks and keyboard activation (Enter / Space)
   $$('.game-card').forEach(card => {
     card.addEventListener('click', () => startGame(card.dataset.game));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        startGame(card.dataset.game);
+      }
+    });
   });
 
   // Back buttons

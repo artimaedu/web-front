@@ -1,9 +1,6 @@
-/* ============================================================
-   Artima Edu — base.css
-   Design tokens, reset, global background (starfield), typography
-   ============================================================ */
+/* Artima Edu base styles: design tokens, static starfield background, typography, and a11y defaults */
 
-/* --- Design tokens (Galactic Dark palette) --- */
+/* Galactic Dark palette and scale tokens */
 :root {
   /* Colors */
   --color-void: #0d0a2b;
@@ -12,7 +9,7 @@
   --color-magenta: #e879f9;
   --color-gold: #fbbf24;
   --color-starlight: #f5f5fa;
-  --color-muted: rgba(245, 245, 250, 0.65);
+  --color-muted: rgba(245, 245, 250, 0.72);
 
   /* Accents by program */
   --accent-coding: var(--color-cyan);
@@ -38,34 +35,27 @@
   --max-width: 1140px;
 }
 
-/* --- Reset --- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
   font-family: var(--font-body);
   color: var(--color-starlight);
   background-color: var(--color-void);
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(42, 26, 94, 0.55), transparent 55%),
+    radial-gradient(ellipse at 80% 80%, rgba(34, 211, 238, 0.08), transparent 55%);
   line-height: 1.6;
   overflow-x: hidden;
 }
 
-/* --- Starfield (fixed background, pure CSS) --- */
+/* Single static starfield layer without background-position animation to avoid continuous GPU repaints */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -2;
-  background:
-    radial-gradient(ellipse at 20% 10%, rgba(42, 26, 94, 0.6), transparent 50%),
-    radial-gradient(ellipse at 80% 80%, rgba(34, 211, 238, 0.08), transparent 50%),
-    var(--color-void);
-}
-/* Stars layer via box-shadow dots */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
   z-index: -1;
+  pointer-events: none;
+  contain: strict;
   background-image:
     radial-gradient(1px 1px at 25px 5px, var(--color-starlight), transparent),
     radial-gradient(1px 1px at 50px 25px, var(--color-starlight), transparent),
@@ -75,24 +65,39 @@ body::after {
     radial-gradient(1px 1px at 380px 120px, var(--color-starlight), transparent);
   background-repeat: repeat;
   background-size: 400px 200px;
-  opacity: 0.5;
-  animation: drift 120s linear infinite;
-}
-@keyframes drift {
-  from { background-position: 0 0; }
-  to   { background-position: 400px 200px; }
+  opacity: 0.45;
 }
 
-/* --- Typography --- */
+/* Typography */
 h1, h2, h3 { font-family: var(--font-heading); line-height: 1.2; }
 h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
 h2 { font-size: clamp(1.5rem, 4vw, 2.5rem); }
 h3 { font-size: clamp(1.2rem, 3vw, 1.75rem); }
 p  { color: var(--color-muted); }
 
-/* --- Reduced motion --- */
+/* Accessibility focus and pointer affordance base layer */
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+}
+
+a[href],
+button:not(:disabled),
+summary,
+select,
+label[for],
+[role="button"] {
+  cursor: pointer;
+}
+
+:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  body::after { animation: none; }
+  html { scroll-behavior: auto; }
   * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 

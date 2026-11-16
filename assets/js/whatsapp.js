@@ -1,10 +1,4 @@
-/* ============================================================
-   Artima Edu — whatsapp.js
-   Maps [data-cta] keys to pre-filled WhatsApp messages (ID + EN),
-   builds wa.me URLs, attaches to every [data-cta] element.
-   Exposes window.renderWhatsAppLinks(lang) so i18n.js can refresh
-   messages when the language toggles.
-   ============================================================ */
+/* Artima Edu whatsapp.js: maps [data-cta] keys to pre-filled WhatsApp URLs (ID + EN) */
 
 const WA_NUMBER = '6285117000603';
 
@@ -87,12 +81,12 @@ const CTA_MESSAGES = {
     en: 'Hi Artima Edu, I am interested in One on One Future-Ready Tech Wizard (Rp 270.000/month). Could you share enrollment info?'
   },
   'program.english.group': {
-    id: 'Halo Artima Edu, saya tertarik dengan English Broom Room – WhatsApp Group Class (Rp 65.000/bulan). Boleh info pendaftaran?',
-    en: 'Hi Artima Edu, I am interested in English Broom Room – WhatsApp Group Class (Rp 65.000/month). Could you share enrollment info?'
+    id: 'Halo Artima Edu, saya tertarik dengan English Broom Room: WhatsApp Group Class (Rp 65.000/bulan). Boleh info pendaftaran?',
+    en: 'Hi Artima Edu, I am interested in English Broom Room: WhatsApp Group Class (Rp 65.000/month). Could you share enrollment info?'
   },
   'program.english.1on1': {
-    id: 'Halo Artima Edu, saya tertarik dengan English Broom Room – One on One (Rp 100.000/bulan). Boleh info pendaftaran?',
-    en: 'Hi Artima Edu, I am interested in English Broom Room – One on One (Rp 100.000/month). Could you share enrollment info?'
+    id: 'Halo Artima Edu, saya tertarik dengan English Broom Room: One on One (Rp 100.000/bulan). Boleh info pendaftaran?',
+    en: 'Hi Artima Edu, I am interested in English Broom Room: One on One (Rp 100.000/month). Could you share enrollment info?'
   },
   'services.basic': {
     id: 'Halo Artima Edu, saya tertarik dengan paket Basic Website (Rp 2.000.000). Boleh info lebih lanjut?',

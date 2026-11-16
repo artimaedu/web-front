@@ -1,7 +1,4 @@
-/* ============================================================
-   Artima Edu — pwa.js
-   Service Worker Registration & Offline / Online Connection UI
-   ============================================================ */
+/* Artima Edu pwa.js: Service Worker registration and offline/online status toast */
 
 (function () {
   'use strict';
@@ -50,24 +47,22 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(100px);
-      background: rgba(13, 10, 43, 0.95);
+      background: #0d0a2b;
       color: #f5f5fa;
-      border: 1px solid rgba(34, 211, 238, 0.4);
+      border: 1px solid rgba(34, 211, 238, 0.45);
       border-radius: 999px;
       padding: 10px 22px;
       font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.9rem;
       font-weight: 600;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7), 0 0 12px rgba(34, 211, 238, 0.2);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
       z-index: 99999;
       display: flex;
       align-items: center;
       gap: 10px;
       opacity: 0;
       pointer-events: none;
-      transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+      transition: transform 0.3s ease, opacity 0.3s ease;
     `;
     document.body.appendChild(toastEl);
     return toastEl;
@@ -77,18 +72,14 @@
     const el = createToast();
     clearTimeout(toastTimer);
 
+    const badgeColor = isOffline ? '#f87171' : '#22d3ee';
+    const badgeLabel = isOffline ? 'Offline' : 'Online';
     el.innerHTML = `
-      <span style="font-size: 1.1rem; line-height: 1;">${isOffline ? '🛰️' : '🚀'}</span>
+      <span style="display:inline-block;padding:2px 8px;border-radius:999px;background:${badgeColor};color:#0d0a2b;font-size:0.75rem;font-weight:700;">${badgeLabel}</span>
       <span>${message}</span>
     `;
 
-    if (isOffline) {
-      el.style.borderColor = 'rgba(239, 68, 68, 0.6)';
-      el.style.boxShadow = '0 10px 28px rgba(0, 0, 0, 0.7), 0 0 12px rgba(239, 68, 68, 0.25)';
-    } else {
-      el.style.borderColor = 'rgba(34, 211, 238, 0.6)';
-      el.style.boxShadow = '0 10px 28px rgba(0, 0, 0, 0.7), 0 0 12px rgba(34, 211, 238, 0.25)';
-    }
+    el.style.borderColor = isOffline ? 'rgba(239, 68, 68, 0.6)' : 'rgba(34, 211, 238, 0.6)';
 
     // Trigger animation
     requestAnimationFrame(() => {
@@ -112,7 +103,7 @@
   }
 
   window.addEventListener('offline', () => {
-    showToast('Mode offline aktif — halaman tersimpan & Mini Games tetap dapat diakses.', true, 5000);
+    showToast('Mode offline aktif: halaman tersimpan & Mini Games tetap dapat diakses.', true, 5000);
   });
 
   window.addEventListener('online', () => {

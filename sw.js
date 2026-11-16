@@ -1,9 +1,6 @@
-/* ============================================================
-   Artima Edu — sw.js (Service Worker)
-   High-performance offline caching, PWA support, & fallback
-   ============================================================ */
+/* Artima Edu Service Worker: offline caching, PWA support, and fallback */
 
-const CACHE_NAME = 'artimaedu-v1.0.5';
+const CACHE_NAME = 'artimaedu-v1.1.0';
 
 // Compute base path dynamically from service worker location
 const BASE_PATH = self.location.pathname.substring(
@@ -21,6 +18,8 @@ const PRECACHE_ASSETS = [
   BASE_PATH + 'merchandise.html',
   BASE_PATH + 'mini-games.html',
   BASE_PATH + 'artimaedu-games-app.html',
+  BASE_PATH + 'notes.html',
+  BASE_PATH + 'tools.html',
   BASE_PATH + 'more-services.html',
   BASE_PATH + 'blogs.html',
   BASE_PATH + 'blog-5-alasan-coding.html',
@@ -34,23 +33,16 @@ const PRECACHE_ASSETS = [
   BASE_PATH + 'offline.html',
 
   // Stylesheets
-  BASE_PATH + 'assets/css/base.css',
-  BASE_PATH + 'assets/css/base.css?v=20260930b',
-  BASE_PATH + 'assets/css/components.css',
-  BASE_PATH + 'assets/css/components.css?v=20260930b',
-  BASE_PATH + 'assets/css/components.css?v=20260930c',
-  BASE_PATH + 'assets/css/components.css?v=20260930d',
-  BASE_PATH + 'assets/css/components.css?v=20260930e',
-  BASE_PATH + 'assets/css/components.css?v=20260930f',
-  BASE_PATH + 'assets/css/responsive.css',
-  BASE_PATH + 'assets/css/mini-games.css',
+  BASE_PATH + 'assets/css/base.css?v=20261116',
+  BASE_PATH + 'assets/css/components.css?v=20261116',
+  BASE_PATH + 'assets/css/responsive.css?v=20261116',
+  BASE_PATH + 'assets/css/mini-games.css?v=20261116',
 
   // Scripts & Data
   BASE_PATH + 'assets/js/pwa.js',
   BASE_PATH + 'assets/js/i18n.js',
   BASE_PATH + 'assets/js/content.json',
-  BASE_PATH + 'assets/js/scroll.js',
-  BASE_PATH + 'assets/js/scroll.js?v=20260930b',
+  BASE_PATH + 'assets/js/scroll.js?v=20261116',
   BASE_PATH + 'assets/js/whatsapp.js',
   BASE_PATH + 'assets/js/products.js',
   BASE_PATH + 'assets/js/products.json',
@@ -171,7 +163,7 @@ self.addEventListener('fetch', (event) => {
             return offlineCached;
           }
 
-          return new Response('Offline — Halaman belum tersedia di memori perangkat.', {
+          return new Response('Offline: Halaman belum tersedia di memori perangkat.', {
             status: 503,
             headers: { 'Content-Type': 'text/plain; charset=utf-8' }
           });

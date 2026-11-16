@@ -61,15 +61,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/base.css?v=20260930b">
-  <link rel="stylesheet" href="assets/css/components.css?v=20260930f">
-  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/base.css?v=20261116">
+  <link rel="stylesheet" href="assets/css/components.css?v=20261116">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=20261116">
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
   <header class="nav" id="top">
     <a href="index.html" class="nav-brand">
-      <img src="assets/img/logo_artima_edu.png" alt="Artima Edu logo" class="nav-logo">
+      <img src="assets/img/logo_artima_edu.png" alt="Artima Edu logo" width="40" height="40" class="nav-logo">
     </a>
     <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
       <span class="hamburger"></span>
@@ -77,23 +77,22 @@
     <nav class="nav-links" aria-label="Main navigation">
       <a href="index.html" data-i18n="nav.philosophy">Beranda</a>
       <div class="nav-dropdown">
-        <a href="program.html" class="nav-dropdown-toggle">
+        <a href="program.html" class="nav-dropdown-toggle" aria-current="page">
           <span data-i18n="nav.programs">Program</span>
-          <span class="nav-badge-new">NEW</span>
-          <span class="nav-chevron" aria-hidden="true">▾</span>
+          <span class="nav-chevron" aria-hidden="true">&#x25be;</span>
         </a>
         <div class="nav-dropdown-menu">
           <a href="program.html#coding" class="nav-dropdown-item">Coding</a>
           <a href="program.html#english-broom-room" class="nav-dropdown-item">English Broom Room</a>
-          <a href="parenthood.html" class="nav-dropdown-item">Artima Parenthood <span class="nav-badge-new">NEW</span></a>
+          <a href="parenthood.html" class="nav-dropdown-item">Artima Parenthood</a>
         </div>
       </div>
       <a href="profile.html" data-i18n="nav.profile">Profil</a>
       <a href="merchandise.html" data-i18n="nav.merchandise">Merchandise</a>
       <a href="mini-games.html" data-i18n="nav.miniGames">Mini Games</a>
-      <a href="artimaedu-games-app.html" style="color: var(--primary-color); font-weight: bold;">ArtimaEdu Games <span class="nav-badge-new">NEW</span></a>
-      <a href="notes.html" style="color: #fbbf24; font-weight: bold;">Artima Notes <span class="nav-badge-new">NEW</span></a>
-      <a href="tools.html" style="color: #38bdf8; font-weight: bold;">Artima Tools <span class="nav-badge-new">NEW</span></a>
+      <a href="artimaedu-games-app.html" class="nav-link-accent-cyan">ArtimaEdu Games</a>
+      <a href="notes.html" class="nav-link-accent-gold">Artima Notes</a>
+      <a href="tools.html" class="nav-link-accent-sky">Artima Tools</a>
       <a href="more-services.html" data-i18n="nav.moreServices">More Services</a>
     </nav>
     <div class="nav-actions">
@@ -155,7 +154,7 @@
               <p style="font-size: 0.75rem; color: var(--color-muted); margin-bottom: 0.75rem; line-height: 1.4;">
                 *Deposit komitmen Rp 35.000 (dikembalikan 100% setelah kelas selesai &amp; ulasan diunggah). Kuota 12 learners.
               </p>
-              <a class="btn btn-closed btn-sm" href="javascript:void(0)" aria-disabled="true">Closed</a>
+              <button type="button" class="btn btn-closed btn-sm" disabled>Batch Selesai (Ditutup)</button>
             </div>
           </article>
 
@@ -178,7 +177,7 @@
               <p style="font-size: 0.75rem; color: var(--color-gold); margin-bottom: 0.75rem; line-height: 1.4;">
                 Tarif Early Bird Rp 125.000 (Normal Rp 150.000). Termasuk E-Sertifikat dan portofolio game.
               </p>
-              <a class="btn btn-closed btn-sm" href="javascript:void(0)" aria-disabled="true">Closed</a>
+              <button type="button" class="btn btn-closed btn-sm" disabled>Batch Selesai (Ditutup)</button>
             </div>
           </article>
 
@@ -359,9 +358,9 @@
     <p data-i18n="footer.copyright">© 2026 Artima Edu.</p>
   </footer>
 
-  <script src="assets/js/whatsapp.js"></script>
-  <script src="assets/js/scroll.js?v=20260930b"></script>
-  <script src="assets/js/i18n.js"></script>
-  <script src="assets/js/pwa.js"></script>
+  <script src="assets/js/whatsapp.js" defer></script>
+  <script src="assets/js/scroll.js?v=20261116" defer></script>
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/pwa.js" defer></script>
 </body>
 </html>

@@ -1,20 +1,4 @@
-/* ============================================================
-   Artima Edu — products.js
-   JSON-driven merchandise. Renders the product grid on
-   merchandise.html and a single product on product.html?id=<slug>.
-
-   Integration with the rest of the site:
-   - Re-renders on language toggle: i18n.js calls
-     window.renderProducts(lang) from applyLang(), mirroring how
-     whatsapp.js exposes window.renderWhatsAppLinks.
-   - Owns its [data-reveal] elements: scroll.js wires its
-     IntersectionObserver on DOMContentLoaded, before this file's
-     async fetch resolves — so we observe freshly rendered cards
-     ourselves.
-   - Builds product-specific WhatsApp URLs (name + price) directly,
-     rather than going through whatsapp.js's static CTA_MESSAGES,
-     because the message is dynamic per product.
-   ============================================================ */
+/* Artima Edu products.js: JSON-driven merchandise for merchandise.html and product.html */
 
 const PRODUCTS_FILE = 'assets/js/products.json';
 /* WA_NUMBER is already declared in whatsapp.js (same value) */
@@ -86,7 +70,7 @@ function renderProductCard(product, lang) {
   return `
     <article class="card card-tier card-price-tier merch-card" data-reveal>
       <div class="merch-card-media">
-        <img src="${escapeHtml(product.image)}" alt="${name}" loading="lazy">
+        <img src="${escapeHtml(product.image)}" alt="${name}" width="400" height="200" loading="lazy" decoding="async">
         <span class="age-badge age-cyan merch-age">${escapeHtml(product.age)}</span>
         <span class="merch-badge">${escapeHtml(product.badge)}</span>
       </div>
@@ -104,6 +88,10 @@ function renderProductList(lang) {
   const grid = document.getElementById('product-list');
   if (!grid || !PRODUCTS) return;
   const useLang = lang || currentLang();
+  if (PRODUCTS.length === 0) {
+    grid.innerHTML = `<div class="card" style="text-align:center;"><p>${useLang === 'en' ? 'No merchandise items available right now.' : 'Belum ada produk merchandise saat ini.'}</p></div>`;
+    return;
+  }
   grid.innerHTML = PRODUCTS.map(p => renderProductCard(p, useLang)).join('');
   observeReveals(grid);
 }
@@ -186,7 +174,7 @@ function renderProductDetail(lang) {
       <div class="product-layout">
         <div class="product-gallery">
           <div class="product-hero-img">
-            <img src="${escapeHtml(product.image)}" alt="${escapeHtml(name)}">
+            <img src="${escapeHtml(product.image)}" alt="${escapeHtml(name)}" width="500" height="400" decoding="async">
           </div>
           <div class="product-badges">
             <span class="age-badge age-cyan">${escapeHtml(product.age)}</span>
@@ -224,7 +212,7 @@ function renderProductDetail(lang) {
     </article>
   `;
 
-  document.title = `${name} — Artima Edu`;
+  document.title = `${name} | Artima Edu`;
   observeReveals(root);
 }
 
@@ -239,21 +227,32 @@ window.renderProducts = renderProducts;
 /* --- init --------------------------------------------------- */
 
 async function init() {
-  const isListPage = !!document.getElementById('product-list');
-  const isDetailPage = !!document.getElementById('product-detail');
-  if (!isListPage && !isDetailPage) return;
+  const listEl = document.getElementById('product-list');
+  const detailEl = document.getElementById('product-detail');
+  if (!listEl && !detailEl) return;
+
+  const lang = currentLang();
+  const loadingMsg = lang === 'en' ? 'Loading merchandise catalog...' : 'Memuat katalog merchandise...';
+  if (listEl) listEl.innerHTML = `<p role="status" style="text-align:center;">${loadingMsg}</p>`;
+  if (detailEl) detailEl.innerHTML = `<p role="status" style="text-align:center;">${loadingMsg}</p>`;
 
   try {
     const res = await fetch(PRODUCTS_FILE);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    PRODUCTS = data.products;
+    PRODUCTS = Array.isArray(data.products) ? data.products : [];
   } catch (err) {
-    // file:// access blocks fetch(); serve the folder, e.g.
-    //   python3 -m http.server 8000
     console.error('[Artima products] Could not load products.json:', err);
+    const errHtml = `
+      <div class="card" role="alert" style="text-align:center;max-width:520px;margin:0 auto;">
+        <p style="margin-bottom:12px;">${lang === 'en' ? 'Could not load merchandise catalog. Please try reloading the page.' : 'Gagal memuat katalog merchandise. Silakan muat ulang halaman.'}</p>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="window.location.reload()">${lang === 'en' ? 'Reload' : 'Muat Ulang'}</button>
+      </div>`;
+    if (listEl) listEl.innerHTML = errHtml;
+    if (detailEl) detailEl.innerHTML = errHtml;
     return;
   }
-  renderProducts(currentLang());
+  renderProducts(lang);
 }
 
 document.addEventListener('DOMContentLoaded', init);

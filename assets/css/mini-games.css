@@ -1,7 +1,4 @@
-/* ============================================================
-   Artima Edu — mini-games.css
-   Styles for Mini Games hub, game screens, achievements
-   ============================================================ */
+/* Artima Edu Mini Games styles: hub menu, game screens, achievements, and leaderboard */
 
 /* --- Game Hub Menu --- */
 .games-hub {
@@ -55,8 +52,9 @@
   transition: border-color 0.3s;
 }
 
-.player-setup input:focus {
-  outline: none;
+.player-setup input:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
   border-color: var(--color-cyan);
   box-shadow: 0 0 12px rgba(34,211,238,0.2);
 }
@@ -69,6 +67,7 @@
   font-size: 0.8rem;
   font-weight: 700;
   padding: 0.6rem 1.2rem;
+  min-height: 44px;
   border-radius: var(--radius-sm);
   cursor: pointer;
   transition: transform 0.2s;
@@ -187,6 +186,7 @@
   border: 1px solid rgba(255,255,255,0.15);
   color: var(--color-starlight);
   padding: 0.5rem 1rem;
+  min-height: 44px;
   border-radius: var(--radius-sm);
   cursor: pointer;
   font-family: var(--font-body);
@@ -227,12 +227,6 @@
   border-radius: var(--radius-sm);
   color: var(--color-gold);
   font-size: 1.2rem;
-  animation: pulse 1.5s infinite;
-}
-
-@keyframes pulse {
-  0%,100% { opacity: 1; }
-  50%     { opacity: 0.5; }
 }
 
 .pattern-choices {
@@ -397,8 +391,9 @@
   text-align: center;
 }
 
-.scramble-input-row input:focus {
-  outline: none;
+.scramble-input-row input:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
   border-color: var(--color-gold);
   box-shadow: 0 0 12px rgba(251,191,36,0.2);
 }
@@ -508,8 +503,9 @@
   text-align: center;
 }
 
-.cipher-input-row input:focus {
-  outline: none;
+.cipher-input-row input:focus-visible {
+  outline: 2px solid var(--color-magenta);
+  outline-offset: 2px;
   border-color: var(--color-magenta);
   box-shadow: 0 0 12px rgba(232,121,249,0.2);
 }
@@ -579,7 +575,6 @@
   color: var(--color-gold);
   font-family: var(--font-heading);
   font-size: 1.1rem;
-  animation: pulse 1s infinite;
   margin-bottom: var(--space-md);
 }
 
@@ -724,6 +719,7 @@
   font-family: var(--font-heading);
   font-size: 0.75rem;
   padding: 0.5rem 1rem;
+  min-height: 44px;
   border-radius: var(--radius-pill);
   cursor: pointer;
   transition: all 0.2s;
