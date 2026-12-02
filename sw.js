@@ -1,6 +1,6 @@
 /* Artima Edu Service Worker: offline caching, PWA support, and fallback */
 
-const CACHE_NAME = 'artimaedu-v1.2.0';
+const CACHE_NAME = 'artimaedu-v1.2.1';
 
 // Compute base path dynamically from service worker location
 const BASE_PATH = self.location.pathname.substring(
