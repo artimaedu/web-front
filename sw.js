@@ -1,6 +1,6 @@
 /* Artima Edu Service Worker: offline caching, PWA support, and fallback */
 
-const CACHE_NAME = 'artimaedu-v1.1.0';
+const CACHE_NAME = 'artimaedu-v1.2.0';
 
 // Compute base path dynamically from service worker location
 const BASE_PATH = self.location.pathname.substring(
@@ -20,6 +20,7 @@ const PRECACHE_ASSETS = [
   BASE_PATH + 'artimaedu-games-app.html',
   BASE_PATH + 'notes.html',
   BASE_PATH + 'tools.html',
+  BASE_PATH + 'quran.html',
   BASE_PATH + 'more-services.html',
   BASE_PATH + 'blogs.html',
   BASE_PATH + 'blog-5-alasan-coding.html',
@@ -33,16 +34,16 @@ const PRECACHE_ASSETS = [
   BASE_PATH + 'offline.html',
 
   // Stylesheets
-  BASE_PATH + 'assets/css/base.css?v=20261116',
-  BASE_PATH + 'assets/css/components.css?v=20261116',
-  BASE_PATH + 'assets/css/responsive.css?v=20261116',
-  BASE_PATH + 'assets/css/mini-games.css?v=20261116',
+  BASE_PATH + 'assets/css/base.css?v=20261202',
+  BASE_PATH + 'assets/css/components.css?v=20261202',
+  BASE_PATH + 'assets/css/responsive.css?v=20261202',
+  BASE_PATH + 'assets/css/mini-games.css?v=20261202',
 
   // Scripts & Data
   BASE_PATH + 'assets/js/pwa.js',
   BASE_PATH + 'assets/js/i18n.js',
   BASE_PATH + 'assets/js/content.json',
-  BASE_PATH + 'assets/js/scroll.js?v=20261116',
+  BASE_PATH + 'assets/js/scroll.js?v=20261202',
   BASE_PATH + 'assets/js/whatsapp.js',
   BASE_PATH + 'assets/js/products.js',
   BASE_PATH + 'assets/js/products.json',

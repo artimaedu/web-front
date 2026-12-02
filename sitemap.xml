@@ -52,6 +52,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://artimaedu.web.id/tools.html"/>
   </url>
   <url>
+    <loc>https://artimaedu.web.id/quran.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="id" href="https://artimaedu.web.id/quran.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://artimaedu.web.id/quran.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://artimaedu.web.id/quran.html"/>
+    <image:image>
+      <image:loc>https://quran.artimaedu.web.id/og-image.png</image:loc>
+      <image:title>Artimaedu Qur'an Play: Game Murojaah dan Uji Hafalan 30 Juz</image:title>
+      <image:caption>Latihan Iqro' 1-6, Susun Ayat, Susun Arti, dan Uji Hafalan suara untuk anak dan santri</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://artimaedu.web.id/mini-games.html</loc>
     <lastmod>2026-09-07</lastmod>
     <changefreq>weekly</changefreq>

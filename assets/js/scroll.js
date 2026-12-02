@@ -42,8 +42,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (toggle) {
         toggle.setAttribute('aria-expanded', 'false');
         toggle.addEventListener('click', (e) => {
-          // On mobile viewports (<= 768px), intercept click to toggle accordion
-          if (window.innerWidth <= 768) {
+          // On drawer viewports (<= 1279px), intercept click to toggle accordion
+          if (window.innerWidth <= 1279) {
             e.preventDefault();
             e.stopPropagation();
             const isOpen = dropdown.classList.contains('open');
@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Close if viewport grows back to desktop
-    const desktopMq = window.matchMedia('(min-width: 769px)');
+    const desktopMq = window.matchMedia('(min-width: 1280px)');
     desktopMq.addEventListener('change', (e) => { if (e.matches) setMenu(false); });
   }
 

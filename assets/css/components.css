@@ -13,7 +13,7 @@
   background: rgba(13, 10, 43, 0.96);
   border-bottom: 1px solid rgba(34, 211, 238, 0.18);
 }
-.nav-brand { display: flex; align-items: center; min-height: 44px; }
+.nav-brand { display: flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
 .nav-logo { height: 40px; width: 40px; object-fit: contain; }
 .nav-toggle {
   display: none;
@@ -64,6 +64,18 @@
 .nav-links a.nav-link-accent-cyan { color: var(--color-cyan); font-weight: 700; }
 .nav-links a.nav-link-accent-gold { color: var(--color-gold); font-weight: 700; }
 .nav-links a.nav-link-accent-sky { color: #38bdf8; font-weight: 700; }
+.nav-links a.nav-link-accent-emerald { color: #34d399; font-weight: 700; }
+
+/* Keep the growing product menu on one line on desktop without shrinking tap targets */
+@media (min-width: 1280px) {
+  .nav-links { gap: clamp(0.65rem, 0.95vw, 1.5rem); }
+  .nav-links a { font-size: 0.92rem; }
+}
+
+/* Mid-size desktops keep the primary action; the secondary CTA lives in the drawer and floating button */
+@media (min-width: 1280px) and (max-width: 1599px) {
+  .nav-actions .btn:not(.btn-primary) { display: none; }
+}
 
 /* --- Nav Dropdown Common --- */
 .nav-dropdown-toggle {
@@ -98,7 +110,7 @@
 }
 
 /* --- Nav Dropdown (Desktop) --- */
-@media (min-width: 769px) {
+@media (min-width: 1280px) {
   .nav-dropdown {
     position: relative;
     display: inline-flex;
@@ -164,7 +176,7 @@
 .lang-toggle:hover { border-color: var(--color-cyan); color: var(--color-cyan); }
 
 /* Mobile navigation drawer */
-@media (max-width: 768px) {
+@media (max-width: 1279px) {
   .nav {
     padding: var(--space-xs) var(--space-sm);
     z-index: 1003; /* stays above the open drawer */
@@ -330,14 +342,14 @@
     grid-row: 1;
     padding: 0.5rem 0.85rem;
     font-size: 0.9rem;
-    min-height: 42px;
+    min-height: 44px;
   }
   .nav-actions .btn-primary {
     grid-column: 2;
     grid-row: 1;
     width: 100%;
     max-width: none;
-    min-height: 42px;
+    min-height: 44px;
     font-size: 0.9rem;
   }
   .nav-actions .btn:not(.btn-primary) {
